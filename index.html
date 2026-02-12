@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dla Melmana ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Resetujemy marginesy przeglądarki */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh; /* 100% wysokości ekranu */
+            width: 100vw; /* 100% szerokości ekranu */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* Romantyczny gradient w tle */
+            background: linear-gradient(135deg, #fad0c4 0%, #ff9a9e 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Blokujemy przewijanie! Ważne przy latającym przycisku */
+            text-align: center;
+        }
+
+        /* Styl głównego nagłówka */
+        h1 {
+            font-family: 'Pacifico', cursive; /* Ozdobna czcionka */
+            color: #d63031;
+            font-size: 2.5rem; /* Duży rozmiar na start */
+            margin-bottom: 40px;
+            padding: 0 20px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+            z-index: 10; /* Tekst zawsze nad tłem */
+        }
+
+        /* Kontener na przyciski */
+        .buttons {
+            position: relative; /* Ważne dla pozycjonowania */
+            width: 100%;
+            height: 100px; /* Rezerwujemy miejsce */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Wspólny styl dla obu przycisków */
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px; /* Zaokrąglone boki */
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            -webkit-tap-highlight-color: transparent; /* Usuwa podświetlenie na iPhone przy dotyku */
+        }
+
+        /* Styl przycisku TAK - zielony/różowy i pulsujący */
+        #yes-btn {
+            background-color: #ff4757;
+            color: white;
+            z-index: 100; /* Musi być na samej górze */
+            animation: pulse 1.5s infinite; /* Dodajemy bicie serca */
+        }
+
+        /* Styl przycisku NIE - ten będzie uciekał */
+        #no-btn {
+            background-color: #fff;
+            color: #333;
+            position: absolute; /* To pozwoli mu latać swobodnie */
+            /* Na start ustawiamy go na środku, JS zaraz go stąd zabierze */
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Styl dla GIFa i końcowego ekranu */
+        #melman-gif {
+            max-width: 85%; /* Żeby GIF nie wylał się z ekranu telefonu */
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        #success-container h2 {
+            color: #d63031;
+            font-size: 1.8rem;
+        }
+
+        /* Animacja pulsowania dla przycisku TAK */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 20px rgba(255, 71, 87, 0.6);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Dopasowanie do mniejszych ekranów (iPhone SE itp.) */
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            button {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+        /* Kontener na tło - zajmuje cały ekran, ale jest pod spodem */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1; /* Bardzo niski z-index, żeby było tłem */
+            pointer-events: none; /* Dzięki temu kliknięcia przechodzą przez tło! Ważne! */
+        }
+
+        /* Styl pojedynczego "serduszka" (obrócony kwadrat) */
+        .heart {
+            position: absolute;
+            bottom: -50px; /* Startują poza ekranem na dole */
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3); /* Biały, ale półprzezroczysty */
+            transform: rotate(45deg); /* Obracamy, żeby wyglądało jak diamencik/serce */
+            animation: floatUp linear infinite; /* Nieskończona animacja unoszenia */
+            border-radius: 3px; /* Lekko zaokrąglone rogi */
+        }
+
+        /* Definicja ruchu unoszenia */
+        @keyframes floatUp {
+            0% {
+                transform: rotate(45deg) translateY(0) translateX(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1; /* Pojawiają się chwilę po starcie */
+            }
+
+            100% {
+                /* Lecą do góry (negatywne Y) i trochę na boki (X) */
+                transform: rotate(45deg) translateY(-120vh) translateX(50px);
+                opacity: 0; /* Znikają na górze */
+            }
+        }
+
+        /* --- Nadajemy każdemu serduszku inną pozycję i czas, żeby nie leciały równo --- */
+        .heart:nth-child(1) {
+            left: 10%;
+            animation-duration: 8s;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(2) {
+            left: 20%;
+            animation-duration: 12s;
+            animation-delay: 2s;
+            width: 30px;
+            height: 30px;
+        }
+
+        .heart:nth-child(3) {
+            left: 35%;
+            animation-duration: 10s;
+            animation-delay: 4s;
+        }
+
+        .heart:nth-child(4) {
+            left: 50%;
+            animation-duration: 14s;
+            animation-delay: 1s;
+            width: 15px;
+            height: 15px;
+        }
+
+        .heart:nth-child(5) {
+            left: 65%;
+            animation-duration: 9s;
+            animation-delay: 3s;
+        }
+
+        .heart:nth-child(6) {
+            left: 80%;
+            animation-duration: 11s;
+            animation-delay: 5s;
+            width: 25px;
+            height: 25px;
+        }
+
+        .heart:nth-child(7) {
+            left: 90%;
+            animation-duration: 13s;
+            animation-delay: 7s;
+        }
+
+        .heart:nth-child(8) {
+            left: 5%;
+            animation-duration: 15s;
+            animation-delay: 6s;
+        }
+
+        .heart:nth-child(9) {
+            left: 40%;
+            animation-duration: 7s;
+            animation-delay: 1s;
+            background: rgba(255, 200, 200, 0.4);
+        }
+        /* Jedno lekko różowe */
+        .heart:nth-child(10) {
+            left: 75%;
+            animation-duration: 10s;
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <div id="question-container">
+        <h1>Melman, zostaniesz moją walentynką? ❤️</h1>
+
+        <div class="buttons">
+            <button id="yes-btn">TAK</button>
+            <button id="no-btn">NIE</button>
+        </div>
+    </div>
+
+    <div id="success-container" style="display: none;">
+        <img id="melman-gif" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZHg0NTY4c2UwajcwOXZ4MHNoMWZpczc4cnA5aXBzZnh5eWNobzNqMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/atuUZHwkaGgms/giphy.gif" alt="Tańczący Melman">
+
+        <h2>WIEDZIAŁEM! <br> JUUUHUUUUUUUUUUUUU </h2>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // 1. Łapiemy elementy ze strony, żeby móc nimi sterować
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const questionContainer = document.getElementById('question-container');
+        const successContainer = document.getElementById('success-container');
+
+        // Zmienna, która przechowuje szerokość i wysokość ekranu (dla bezpieczeństwa)
+        const maxWidth = window.innerWidth - 100; // Odejmujemy margines, żeby przycisk nie wpadł pod krawędź
+        const maxHeight = window.innerHeight - 100;
+
+        // 2. Funkcja, która losuje nową pozycję przycisku "NIE"
+        function uciekajMelman() {
+            // Losujemy liczbę od 0 do szerokości/wysokości ekranu
+            const losoweX = Math.floor(Math.random() * maxWidth);
+            const losoweY = Math.floor(Math.random() * maxHeight);
+
+            // Przypisujemy nowe współrzędne
+            noBtn.style.left = losoweX + 'px';
+            noBtn.style.top = losoweY + 'px';
+        }
+
+        // 3. URUCHAMIAMY SILNIK! (To sprawia, że przycisk lata sam z siebie)
+        // setInterval wykonuje funkcję 'uciekajMelman' co 700 milisekund (0.7 sekundy)
+        // Dzięki temu przycisk ciągle zmienia pozycję.
+        const ruchPrzycisku = setInterval(uciekajMelman, 700);
+
+        // 4. Dodatkowe zabezpieczenie dla cwaniaczków (Interakcja dotykowa)
+        // Jeśli Melman spróbuje dotknąć przycisku zanim ten sam ucieknie -> przycisk ucieka natychmiast
+        noBtn.addEventListener('touchstart', function (e) {
+            e.preventDefault(); // Zapobiega kliknięciu
+            uciekajMelman();
+        });
+
+        // To samo dla myszki (gdyby jednak otworzyła na laptopie)
+        noBtn.addEventListener('mouseover', uciekajMelman);
+
+        // 5. Co się dzieje po kliknięciu "TAK"?
+        yesBtn.addEventListener('click', () => {
+            // Zatrzymujemy latanie przycisku "NIE" (żeby nie latał w tle)
+            clearInterval(ruchPrzycisku);
+
+            // Ukrywamy pytanie
+            questionContainer.style.display = 'none';
+            // Pokazujemy niespodziankę
+            successContainer.style.display = 'block';
+
+            // Odpalamy KONFETTI! (Biblioteka canvas-confetti)
+            var count = 200;
+            var defaults = {
+                origin: { y: 0.7 }
+            };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        });
+    </script>
+
+</body>
+</html>
